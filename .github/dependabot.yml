@@ -1,0 +1,81 @@
+# Dependabot version updates.
+#
+# Security updates are controlled separately by GitHub's vulnerability-alert /
+# automated-security-fixes settings for this repo (verified enabled); this
+# file covers routine version updates only (version: 2 "updates", not
+# "security-updates-only"). Keeping updates grouped and weekly avoids a
+# stream of one-package PRs for a small Flutter app.
+version: 2
+updates:
+  # GitHub Actions used by .github/workflows/ci.yml and release.yml
+  # (actions/checkout, subosito/flutter-action, etc.)
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore"
+    groups:
+      github-actions-dependencies:
+        patterns:
+          - "*"
+
+  # Dart/Flutter packages in pubspec.yaml (the app's primary ecosystem).
+  - package-ecosystem: "pub"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore"
+    groups:
+      pub-dependencies:
+        patterns:
+          - "*"
+
+  # Node tooling in package.json (store-artifact scripts; currently has no
+  # runtime/development dependencies, but covers any added later).
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore"
+    groups:
+      npm-dependencies:
+        patterns:
+          - "*"
+
+  # Android/Gradle build definitions. Both build.gradle.kts files are
+  # present; versions are largely Flutter-managed, so Dependabot will
+  # simply find nothing to bump until explicit versions are pinned.
+  - package-ecosystem: "gradle"
+    directory: "/android"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore"
+    groups:
+      gradle-root-dependencies:
+        patterns:
+          - "*"
+
+  - package-ecosystem: "gradle"
+    directory: "/android/app"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore"
+    groups:
+      gradle-app-dependencies:
+        patterns:
+          - "*"
